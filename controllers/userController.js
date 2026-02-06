@@ -25,8 +25,13 @@ export function createUser(req, res) {
     score: 0
   };
   users.push(newUser);
+
+  if (req.headers["content-type"] === "application/x-www-form-urlencoded") {
+    return res.redirect("/play");
+  }
+
   res.status(201).json(newUser);
-}
+};
 
 export function updateUser(req, res) {
   const user = users.find(u => u.id == req.params.id);

@@ -1,12 +1,15 @@
+// Imports
 import express from "express";
 import fs from 'fs'
 import users from "./data/users.js";
-import { logReq, checkKey, handleErr } from './middleware/middlewares.js'
+import { logReq, checkKey, globalErr } from './middleware/middlewares.js'
 import gameRoutes from "./routes/gameRoutes.js"
 
+// Setups
 const app = express();
 const PORT = 3000;
 
+// Middleware
 app.use(express.json());
 app.use(logReq)
 
@@ -44,8 +47,8 @@ app.use((req, res, next) => {
   next(error(404, "Not Found"));
 })
 
-// 
-app.use(handleErr)
+// Global Error Handling
+app.use(globalErr)
 
 
 // Listener

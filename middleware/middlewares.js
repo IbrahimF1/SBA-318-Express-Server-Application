@@ -14,7 +14,7 @@ export function checkKey(req, res, next) {
   }
 }
 
-export function handleErr(err, req, res, next) {
+export function globalErr(err, req, res, next) {
   const status = err.status || 500;
   res.status(status).json({ error: err.message });
 }
